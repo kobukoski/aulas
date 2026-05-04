@@ -1,0 +1,133 @@
+const produtos = [
+    {
+        nome:"Humor",
+        valor:"R$80,00",
+        marca:"Natura",
+        estoque:"45",
+        ml:"75ml",
+        variação:"Meu primeiro Humor",
+    },
+    {
+        nome:"Luna",
+        valor:"R$100,00",
+        marca:"Natura",
+        estoque:"63",
+        ml:"75ml",
+        variação:"Luna Fascinante",
+    },
+    {
+        nome:"Folratta",
+        valor:"R$105,00",
+        marca:"Oboticario",
+        estoque:"30",
+        ml:"75ml",
+        variação:"Red Blossom",
+    },
+    {
+        nome:"Light Blue",
+        valor:"R$511,00",
+        marca:"Dolce Gabbana",
+        estoque:"20",
+        ml:"50ml",
+        variação:"Eau de Toilette",
+    },
+    {
+        nome:"Olympéa",
+        valor:"R$378,00",
+        marca:"Paco Rabanne",
+        estoque:"15",
+        ml:"30ml",
+        variação:"tradicional",
+    },
+    {
+        nome:"Adidas Vibes",
+        valor:"R$200,00",
+        marca:"Adidas",
+        estoque:"67",
+        ml:"100ml",
+        variação:"Happy Feels",
+    },
+    {
+        nome:"Hugo Boss",
+        valor:"R$700,00",
+        marca:"Boss",
+        estoque:"36",
+        ml:"200ml",
+        variação:"Bottled",
+    },
+    {
+        nome:"My Way",
+        valor:"R$500,00",
+        marca:"Giorgio Armani",
+        estoque:"10",
+        ml:"30ml",
+        variação:"tradicional",
+        codigo:1234,
+    },
+    {
+        nome:"212",
+        valor:"R$426,00",
+        marca:"Carolina Herrera",
+        estoque:"5",
+        ml:"30ml",
+        variação:"Vip",
+    },
+    {
+        nome:"Good Girl",
+        valor:"R$800,00",
+        marca:"Carolina Herrera",
+        estoque:"4",
+        ml:"150ml",
+        variação:"tradicional",
+    },
+    {
+        nome:"Libre",
+        valor:"R$1.000,00",
+        marca:"Yves Saint Laurent",
+        estoque:"3",
+        ml:"90ml",
+        variação:"tradicional",
+        codigo:
+    }
+   
+]
+const produtosJSON = JSON.stringify(produtos)
+console.log(produtosJSON)
+
+const fs = require("fs")
+fs.writeFileSync("alunos.json", produtosJSON)
+
+const produtosArquivo = require("./produtos.json")
+console.log(produtosArquivo)
+
+produtosArquivo.forEach((produtos)=>{
+    console.log(produto.nome + 
+        " - variacao: " + produtos.variacao + 
+        " - Marca: " + produtos.marca)
+})
+
+const produtos = require("./produtos.json")
+
+produtos.push({
+    nome: "My Way",
+    valor: 500.00,  
+    marca: "Giorgio Armani",
+    estoque: 10,    
+    ml: "30ml",
+    variacao: "tradicional",  
+    codigo: 1234     
+})
+
+console.log("##### Produtos filtrados por valor menor que 25")
+const filtro = produtos.filter((produto) => produto.valor < 25)
+console.log(filtro)
+
+console.log("##### Produtos com 15% de desconto: #####")
+const desconto = produtos.map((produto) => {
+    return {...produto, valor: produto.valor * 0.85}
+})
+console.log(desconto)
+
+console.log("##### Produto encontrado pelo código #####")
+const encontrar = produtos.find((produto) => produto.codigo == 1234)
+console.log(encontrar)
